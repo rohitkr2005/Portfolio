@@ -139,10 +139,10 @@ class TerminalController {
   <span style="color: #38bdf8;">whoami</span> / <span style="color: #38bdf8;">bio</span> - Executive summary of Rohit Kumar Mandal
   <span style="color: #38bdf8;">skills</span>       - Full technical skill matrix (Python, SQL, CV, ML, BI)
   <span style="color: #38bdf8;">projects</span>     - Detailed list of key AI, BI, and ML repositories
-  <span style="color: #38bdf8;">exp</span>          - NovaNectar Services internship details (+12% accuracy gain)
-  <span style="color: #38bdf8;">education</span>    - Nalanda University B.Sc. (CGPA: 8.86/10) & schooling
-  <span style="color: #38bdf8;">awards</span>       - Tech Fest 2026/2025 1st prizes & All India Rank 43
-  <span style="color: #38bdf8;">certs</span>        - Tata, Deloitte, British Airways & IBM certificates
+  <span style="color: #38bdf8;">exp</span>          - NovaNectar Services internship details
+  <span style="color: #38bdf8;">education</span>    - Nalanda University B.Sc. (CGPA: 9.24/10) & schooling
+  <span style="color: #38bdf8;">awards</span>       - AIR 43, Tech Fest 2026/2025 1st prizes & Debate win
+  <span style="color: #38bdf8;">certs</span>        - Forage simulations & 5 IBM (Coursera) certificates
   <span style="color: #38bdf8;">contact</span>      - Email, phone, location & verified links
   <span style="color: #38bdf8;">ask &lt;query&gt;</span>  - Ask Rohit's streaming AI assistant directly
   <span style="color: #38bdf8;">ls</span>           - List project files & folders
@@ -161,45 +161,40 @@ class TerminalController {
       case 'bio':
         this.printOutput(`
 <strong>Rohit Kumar Mandal</strong>
-• <strong>Role:</strong> Data Scientist | Computer Vision & ML Practitioner | BI Developer
-• <strong>Education:</strong> B.Sc. (Hons.) Data Science @ Nalanda Univ Centre (CGPA: <strong>8.86 / 10</strong>)
-• <strong>Experience:</strong> Ex-Data Science Intern @ NovaNectar Services Pvt. Ltd. (+12% model accuracy gain)
-• <strong>Hackathon Honors:</strong> 🥇 1st Place Tech Fest 2026 (Safe Drive Vision AI) & 🥇 1st Place Tech Fest 2025 (Smart Physio)
-• <strong>National Standing:</strong> All India Rank 43 in Common Internship Test
+• <strong>Summary:</strong> Final-year Data Science student who enjoys turning messy data into working tools.
+• <strong>Education:</strong> B.Sc. (Hons.) Data Science @ Nalanda University Centre, Neemrana (CGPA: <strong>9.24/10</strong> till 7th semester)
+• <strong>Experience:</strong> Data Science Intern @ NovaNectar Services Pvt. Ltd. (May – Jul 2025, 60-Day Internship)
+• <strong>Achievements:</strong> AIR 43 (Internship Studio) | 🥇 1st Place Tech Fest 2026 & 2025 (teams of 4) | 🥇 1st Place Open House Debate 2025
 • <strong>Location:</strong> Dhanbad, Jharkhand, India | <strong>Email:</strong> rohitkr02092005@gmail.com
+• <strong>Portfolio:</strong> <a href="https://rohit-kumar-mandal-portfolio-macos.vercel.app" target="_blank" style="color: #38bdf8;">rohit-kumar-mandal-portfolio-macos.vercel.app ↗</a>
 `);
         break;
 
       case 'skills':
         this.printOutput(`
-<span style="color: #a855f7; font-weight: bold;">[Programming]</span>      Python (Primary), SQL (PostgreSQL), C, HTML/CSS, JavaScript
-<span style="color: #a855f7; font-weight: bold;">[Computer Vision]</span>  OpenCV, Google MediaPipe, YOLO (v8/v11), CNNs, Pose Estimation
-<span style="color: #a855f7; font-weight: bold;">[Data Analytics]</span>   Power BI, DAX, Power Query, Pandas, NumPy, Statistics, EDA, Excel
-<span style="color: #a855f7; font-weight: bold;">[Machine Learning]</span> Scikit-learn, Regression, Classification, Clustering, Hyperparameter Tuning
-<span style="color: #a855f7; font-weight: bold;">[Developer Tools]</span>  uv, Git, GitHub, VS Code, Jupyter, Flask, Streamlit, PostgreSQL
+<span style="color: #a855f7; font-weight: bold;">[Programming & DB]</span>   Python, SQL
+<span style="color: #a855f7; font-weight: bold;">[Data Analysis & BI]</span> Pandas, NumPy, Data Cleaning, EDA, Statistics, Excel, Power BI, Data Visualization, Matplotlib, Seaborn
+<span style="color: #a855f7; font-weight: bold;">[ML & AI]</span>            Scikit-learn, Regression, Classification, Clustering, Feature Engineering, NLP, OpenCV, MediaPipe, YOLO, TensorFlow, PyTorch, CNN, LLMs, RAG, AI Agents
+<span style="color: #a855f7; font-weight: bold;">[Web & Tools]</span>        Flask, FastAPI, Streamlit, HTML/CSS/JavaScript, Git/GitHub, Jupyter, Google Colab
 `);
         break;
 
       case 'projects':
         this.printOutput(`
-1. <strong>Safe Drive Vision AI</strong> [Python, MediaPipe, YOLO]
-   → 🥇 1st Prize Tech Fest 2026. 468 facial points, EAR micro-sleep detection, YOLO phone detection.
-   → Repo: <a href="https://github.com/rohitkr2005/SafeDriveVision.ai" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/SafeDriveVision.ai</a>
-
-2. <strong>Smart Physio Detection System</strong> [Python, MediaPipe Pose]
-   → 🥇 1st Prize Tech Fest 2025. Real-time joint kinematics for rehabilitation injury prevention.
-
-3. <strong>UK Road Accident Analysis</strong> [Python, Pandas, Power BI]
-   → Analyzed 307,973 incident records across 21 parameters. Interactive DAX reports.
-   → Repo: <a href="https://github.com/rohitkr2005/Road_Accident_Analysis" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/Road_Accident_Analysis</a>
-
-4. <strong>AutoAnalyst Pro</strong> [Python, Flask, Scikit-learn, PostgreSQL]
-   → Automated profiling, clustering, 40% backend memory optimization.
+1. <strong>AutoAnalyst Pro</strong> [Python, Flask, Pandas, Scikit-learn, PostgreSQL, Chart.js]
+   → 8-step cleaning pipeline (100,000 messy rows in 14.6 s; Data Health Score 86.0% → 99.7%).
+   → ML lab (K-Means + PCA, Isolation Forest, Random Forest driver ranking), local Q&A, star-schema joins, in-memory DAX engine, PostgreSQL connector, OAuth/OTP auth, 7 export formats.
    → Repo: <a href="https://github.com/rohitkr2005/AutoAnalyst_Pro" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/AutoAnalyst_Pro</a>
 
-5. <strong>Netflix Global BI Dashboard</strong> [Power BI, DAX, Power Query]
-   → 5,000+ streaming titles analyzed across release cycles, genres, and regions.
-   → Repo: <a href="https://github.com/rohitkr2005/Netflix-Analysis-PowerBI" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/Netflix-Analysis-PowerBI</a>
+2. <strong>Safe Drive Vision AI</strong> [Python, OpenCV, MediaPipe, YOLOv8, FastAPI, PostgreSQL]
+   → 🥇 1st Place Tech Fest 2026. EAR drowsiness, MAR yawning, head tilt & YOLOv8 phone detection with audio alerts.
+   → Deployed Vercel fleet dashboard (FastAPI + PostgreSQL/SQLAlchemy, bcrypt auth, live alerts, CSV export).
+   → Repo: <a href="https://github.com/rohitkr2005/SafeDriveVision.ai" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/SafeDriveVision.ai</a>
+
+3. <strong>Road Accident Analysis</strong> [Python, Pandas, Seaborn, Scikit-learn]
+   → 307,973 UK accident records (21 variables); 85.5% Slight, commute peaks 08:00 & 15:00–17:00, rural fatal 2.2% vs 0.8% urban.
+   → Decision Tree (81%) & Random Forest (84%) classifiers; class imbalance diagnosed via per-class precision & recall.
+   → Repo: <a href="https://github.com/rohitkr2005/Road_Accident_Analysis" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005/Road_Accident_Analysis</a>
 `);
         break;
 
@@ -208,44 +203,45 @@ class TerminalController {
         this.printOutput(`
 <strong>NovaNectar Services Pvt. Ltd. — Data Science Intern</strong>
 • <strong>Duration:</strong> May 2025 – Jul 2025 (60-Day Internship)
-• Preprocessed messy multi-source datasets and engineered predictive features with Pandas/NumPy.
-• Trained regression/classification models with Scikit-learn, achieving a <strong>+12% accuracy gain</strong>.
-• Delivered models for car pricing, house valuation, landslide hazard risk, and IMDB sentiment analysis.
+• Performed data cleaning, EDA, feature engineering and visualization using Python, Pandas and NumPy.
+• Built and tuned regression and classification models in Scikit-learn using cross-validation.
+• Delivered end-to-end ML tasks: car and house price prediction, landslide prediction, coupon sales prediction and IMDB sentiment analysis.
 `);
         break;
 
       case 'education':
       case 'edu':
         this.printOutput(`
-• <strong>B.Sc. (Hons.) Data Science (2023 – 2027)</strong>
-  Tribhuvan College of Env & Dev Sciences, Nalanda University Centre, Neemrana
-  Current Academic Standing: <strong>CGPA: 8.86 / 10</strong> (Till 6th semester)
-• <strong>CBSE Senior Secondary Class XII (2023)</strong>: 87% (Science with Mathematics & Computer Science)
-• <strong>CBSE Secondary Class X (2021)</strong>: 94.5% Distinction
+• <strong>Nalanda University Centre, Neemrana</strong> — B.Sc. (Hons.) Data Science (2023 – 2027)
+  CGPA: <strong>9.24/10</strong> (till 7th semester)
+• <strong>CBSE Class XII (2023):</strong> 87%
+• <strong>CBSE Class X (2021):</strong> 94.5%
 `);
         break;
 
       case 'awards':
       case 'achievements':
         this.printOutput(`
-🏆 <strong>1st Place Winner – Tech Fest 2026</strong>: Safe Drive Vision AI (Team Lead)
-🏆 <strong>1st Place Winner – Tech Fest 2025</strong>: Smart Physio Detection System (Team Lead)
-🏆 <strong>1st Place Winner – Open House Debate 2025</strong>: 1st among 30+ debaters
-🎖️ <strong>All India Rank 43</strong>: Common Internship Test by Internship Studio
+🎖️ <strong>All India Rank 43</strong> — Common Internship Test by Internship Studio (also completed its AI Internship, 2024)
+🏆 <strong>1st Place, Tech Fest 2026 and 2025</strong> (led teams of 4)
+🏆 <strong>1st Place, Open House Debate 2025</strong>
 `);
         break;
 
       case 'certs':
       case 'certifications':
         this.printOutput(`
-• Tata Group – Data Analytics Job Simulation (Forage, Jan 2026)
-• Deloitte Australia – Data Analytics Job Simulation (Forage, Jan 2026)
-• British Airways – Data Science Job Simulation (Forage, Dec 2025)
-• Forage Academy – Data Labeling Analyst (Nov 2025)
-• IBM – Data Analysis with Python (Coursera)
-• IBM – Data Visualization with Python (Coursera)
-• IBM – Python for Data Science, AI & Dev (Coursera)
-• Internship Studio – AI Internship (2024)
+<strong>Forage Job Simulations:</strong>
+• Tata Group – Data Analytics (Jan 2026)
+• Deloitte Australia – Data Analytics (Jan 2026)
+• British Airways – Data Science (Dec 2025)
+
+<strong>IBM (Coursera):</strong>
+• Data Visualization with Python
+• Data Analysis with Python
+• Databases and SQL for Data Science with Python
+• Python Project for Data Science
+• Python for Data Science, AI & Development
 `);
         break;
 
@@ -253,9 +249,10 @@ class TerminalController {
         this.printOutput(`
 • <strong>Email:</strong> <a href="mailto:rohitkr02092005@gmail.com" style="color: #38bdf8;">rohitkr02092005@gmail.com</a>
 • <strong>Phone:</strong> <a href="tel:+919334208157" style="color: #38bdf8;">+91 9334208157</a>
-• <strong>Location:</strong> Dhanbad, Jharkhand, India (Open to Relocation & Remote)
-• <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rohit-kumar-mandal-31223929a/" target="_blank" style="color: #38bdf8;">rohit-kumar-mandal-31223929a ↗</a>
-• <strong>GitHub:</strong> <a href="https://github.com/rohitkr2005" target="_blank" style="color: #38bdf8;">rohitkr2005 ↗</a>
+• <strong>Location:</strong> Dhanbad, Jharkhand, India
+• <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rohit-kumar-mandal-31223929a/" target="_blank" style="color: #38bdf8;">linkedin.com/in/rohit-kumar-mandal-31223929a ↗</a>
+• <strong>GitHub:</strong> <a href="https://github.com/rohitkr2005" target="_blank" style="color: #38bdf8;">github.com/rohitkr2005 ↗</a>
+• <strong>Portfolio:</strong> <a href="https://rohit-kumar-mandal-portfolio-macos.vercel.app" target="_blank" style="color: #38bdf8;">rohit-kumar-mandal-portfolio-macos.vercel.app ↗</a>
 `);
         break;
 
@@ -352,10 +349,10 @@ class TerminalController {
 ;MMMMMMMMMMMMMMMMMMMMMMMM:       <span style="color: #22c55e;">Terminal:</span> Terminal.app
 :MMMMMMMMMMMMMMMMMMMMMMMM:       <span style="color: #22c55e;">CPU:</span> Apple M3 Max (16 Cores + 32-core GPU)
 .MMMMMMMMMMMMMMMMMMMMMMMX.       <span style="color: #22c55e;">Memory:</span> 64GB Unified Architecture
- kMMMMMMMMMMMMMMMMMMMMMMWd.      <span style="color: #22c55e;">Primary Stack:</span> Python, SQL, Power BI, OpenCV, YOLO
- .XMMMMMMMMMMMMMMMMMMMMMMMMK:    <span style="color: #22c55e;">Package Mgr:</span> uv (ultra-fast Python package tool)
-  kMMMMMMMMMMMMMMMMMMMMMMd.      <span style="color: #22c55e;">Tech Fest Wins:</span> 🥇 2026 (Safe Drive) & 🥇 2025 (Physio)
-   .cldxxddxxllxxddxxlc.         <span style="color: #22c55e;">National Rank:</span> AIR 43 (Common Internship Test)
+ kMMMMMMMMMMMMMMMMMMMMMMWd.      <span style="color: #22c55e;">Primary Stack:</span> Python, SQL, Flask, FastAPI, OpenCV, YOLOv8
+ .XMMMMMMMMMMMMMMMMMMMMMMMMK:    <span style="color: #22c55e;">CGPA:</span> 9.24/10 (till 7th semester)
+  kMMMMMMMMMMMMMMMMMMMMMMd.      <span style="color: #22c55e;">Tech Fest Wins:</span> 🥇 2026 & 2025 (teams of 4)
+   .cldxxddxxllxxddxxlc.         <span style="color: #22c55e;">National Rank:</span> AIR 43 (Internship Studio)
 </pre>
 <p style="margin-top: 6px;">Type <span style="color: #38bdf8; font-weight: bold;">help</span> to see commands or <span style="color: #a855f7; font-weight: bold;">ask &lt;question&gt;</span> to query Ask Rohit's AI Assistant.</p>
 `);

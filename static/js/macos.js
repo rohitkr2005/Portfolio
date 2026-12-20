@@ -337,14 +337,14 @@ class MacOSManager {
 
       const items = [
         { title: 'Ask Rohit AI Assistant', sub: 'Chat with streaming AI about Rohit\'s profile', action: () => this.openWindow('app-ask-ai') },
-        { title: 'Safe Drive Vision AI', sub: '1st Place Tech Fest 2026 Winner (Computer Vision)', action: () => { this.openWindow('app-finder'); this.filterFinder('cv'); } },
-        { title: 'UK Road Accident Analysis', sub: 'Power BI Dashboard analyzing 307,973 records', action: () => { this.openWindow('app-finder'); this.filterFinder('bi'); } },
+        { title: 'AutoAnalyst Pro', sub: 'Flask + PostgreSQL platform · 100k rows in 14.6 s · DAX engine', action: () => { this.openWindow('app-finder'); this.filterFinder('ml'); } },
+        { title: 'Safe Drive Vision AI', sub: '1st Place Tech Fest 2026 · MediaPipe + YOLOv8 + FastAPI on Vercel', action: () => { this.openWindow('app-finder'); this.filterFinder('cv'); } },
+        { title: 'Road Accident Analysis', sub: '307,973 UK records · Decision Tree (81%) & Random Forest (84%)', action: () => { this.openWindow('app-finder'); this.filterFinder('bi'); } },
         { title: 'Smart Physio Detection System', sub: '1st Place Tech Fest 2025 Winner', action: () => { this.openWindow('app-finder'); this.filterFinder('cv'); } },
-        { title: 'AutoAnalyst Pro', sub: 'Full Stack automated data cleaning & clustering platform', action: () => { this.openWindow('app-finder'); this.filterFinder('ml'); } },
-        { title: 'View Resume (Preview)', sub: 'Data Science & Data Analytics Resumes', action: () => this.openWindow('app-preview') },
+        { title: 'View Current Resume (Preview)', sub: 'Updated Resume · CGPA 9.24/10 (till 7th sem)', action: () => this.openWindow('app-preview') },
         { title: 'Interactive Terminal', sub: 'Explore skills, projects, neofetch via CLI', action: () => this.openWindow('app-terminal') },
-        { title: 'GitHub Profile (@rohitkr2005)', sub: 'Open 29 public repositories in Safari', action: () => this.openWindow('app-safari') },
-        { title: 'NovaNectar Services Internship', sub: 'Data Science Intern experience & models', action: () => { this.openWindow('app-ask-ai'); window.askAI.askQuestion('Tell me about your NovaNectar internship'); } }
+        { title: 'GitHub & Portfolio Links', sub: 'GitHub @rohitkr2005, LinkedIn & Portfolio URL in Safari', action: () => this.openWindow('app-safari') },
+        { title: 'NovaNectar Services Internship', sub: 'Data Science Intern (May–Jul 2025)', action: () => { this.openWindow('app-ask-ai'); window.askAI.askQuestion('Tell me about Rohit\'s NovaNectar internship'); } }
       ];
 
       const filtered = q ? items.filter(i => i.title.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q)) : items;
@@ -481,17 +481,32 @@ class MacOSManager {
       <div class="resume-paper">
         <div class="resume-header">
           <div class="resume-name">ROHIT KUMAR MANDAL</div>
-          <div class="resume-tagline">${isDS ? 'Data Science | Machine Learning | Computer Vision | NLP' : 'Data Analyst | Power BI | SQL | Python'}</div>
-          <div class="resume-contact">Dhanbad, Jharkhand, India &nbsp;|&nbsp; +91 9334208157 &nbsp;|&nbsp; rohitkr02092005@gmail.com &nbsp;|&nbsp; LinkedIn &nbsp;|&nbsp; GitHub</div>
+          <div class="resume-tagline">Dhanbad, Jharkhand, India</div>
+          <div class="resume-contact">
+            +91 9334208157 &nbsp;|&nbsp;
+            <a href="mailto:rohitkr02092005@gmail.com" style="color:inherit;text-decoration:none;">rohitkr02092005@gmail.com</a> &nbsp;|&nbsp;
+            <a href="https://www.linkedin.com/in/rohit-kumar-mandal-31223929a/" target="_blank" style="color:#0284c7;text-decoration:none;">linkedin.com/in/rohit-kumar-mandal-31223929a</a><br/>
+            <a href="https://github.com/rohitkr2005" target="_blank" style="color:#0284c7;text-decoration:none;">github.com/rohitkr2005</a> &nbsp;|&nbsp;
+            <a href="https://rohit-kumar-mandal-portfolio-macos.vercel.app" target="_blank" style="color:#0284c7;text-decoration:none;">rohit-kumar-mandal-portfolio-macos.vercel.app</a>
+          </div>
         </div>
 
         <div class="resume-section">
           <div class="resume-section-title">Professional Summary</div>
           <p style="font-size: 12px; line-height: 1.5; color: #374151;">
-            ${isDS ? 
-              'Data Science undergraduate with internship and project experience in data analysis, machine learning, predictive modeling, computer vision, and NLP. Skilled in Python, SQL, Pandas, NumPy, Scikit-learn, and AI development. Experienced in data preprocessing, EDA, model evaluation, and building data-driven applications.' : 
-              'Data Science undergraduate focused on data analytics, business intelligence, and dashboard development. Skilled in Power BI, DAX, Power Query, SQL, Excel, Python, Pandas, and NumPy. Experienced in data cleaning, exploratory analysis, KPI development, visualization, and presenting data-driven insights.'}
+            Final-year Data Science student who enjoys turning messy data into working tools. I build projects end to end, including <strong>AutoAnalyst Pro</strong>, an automated data-analysis platform, and <strong>Safe Drive Vision AI</strong>, a real-time driver-monitoring system. Looking for a Data Science, AI/ML or Analyst internship where I can do real work and grow into a full-time role.
           </p>
+        </div>
+
+        <div class="resume-section">
+          <div class="resume-section-title">Education</div>
+          <div class="resume-item">
+            <div class="resume-item-row">
+              <span><strong>Nalanda University Centre, Neemrana</strong> &nbsp;|&nbsp; B.Sc. (Hons.) Data Science &nbsp;|&nbsp; 2023 – 2027</span>
+            </div>
+            <div class="resume-item-sub">CGPA: <strong>9.24/10</strong> (till 7th semester)</div>
+            <div class="resume-item-sub">CBSE Class XII: 87% (2023) &nbsp;|&nbsp; CBSE Class X: 94.5% (2021)</div>
+          </div>
         </div>
 
         <div class="resume-section">
@@ -501,11 +516,14 @@ class MacOSManager {
               <span>NovaNectar Services Pvt. Ltd.</span>
               <span>May 2025 – Jul 2025</span>
             </div>
-            <div class="resume-item-sub">Data Science Intern (60-Day Internship)</div>
+            <div class="resume-item-sub" style="display:flex;justify-content:space-between;">
+              <span><em>Data Science Intern</em></span>
+              <span><em>60-Day Internship</em></span>
+            </div>
             <ul class="resume-bullets">
-              <li>Cleaned and preprocessed datasets; performed EDA, feature engineering, and visualization using Python, Pandas, NumPy, and Scikit-learn.</li>
-              <li>Developed and evaluated regression and classification models using Scikit-learn, cross-validation, and hyperparameter tuning (+12% accuracy improvement).</li>
-              <li>Worked on car and house price prediction, landslide prediction, coupon sales, Iris classification, and IMDB sentiment analysis.</li>
+              <li>Performed data cleaning, EDA, feature engineering and visualization using Python, Pandas and NumPy.</li>
+              <li>Built and tuned regression and classification models in Scikit-learn using cross-validation.</li>
+              <li>Delivered end-to-end ML tasks: car and house price prediction, landslide prediction, coupon sales prediction and IMDB sentiment analysis.</li>
             </ul>
           </div>
         </div>
@@ -514,51 +532,76 @@ class MacOSManager {
           <div class="resume-section-title">Projects</div>
           ${isDS ? `
             <div class="resume-item">
-              <div class="resume-item-row"><span>Safe Drive Vision AI</span> <span>Python, OpenCV, MediaPipe, YOLO</span></div>
+              <div class="resume-item-row">
+                <span><strong>AutoAnalyst Pro</strong> <span style="font-weight:400;color:#4b5563;">| Python, Flask, Pandas, Scikit-learn, PostgreSQL, Chart.js</span></span>
+                <span><a href="https://github.com/rohitkr2005/AutoAnalyst_Pro" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Built real-time driver fatigue monitoring using facial landmarks, Eye Aspect Ratio (EAR), and yawning detection.</li>
-                <li>Integrated YOLO-based phone detection and audio alerts.</li>
+                <li>Built and deployed a full-stack web platform that automates cleaning, EDA, ML and multi-table modeling of messy CSV, Excel and JSON files, with a custom <strong>Data Health Score</strong> (raised from 86.0% to 99.7% on an e-commerce file).</li>
+                <li>Designed an 8-step cleaning pipeline (deduplication, hidden-null detection, currency/date parsing, IQR outlier capping, median/mode imputation); cleans <strong>100,000 messy rows in 14.6 s</strong>.</li>
+                <li>Added an ML lab (K-Means + PCA, Isolation Forest anomaly detection, Random Forest driver ranking) and a local plain-English Q&amp;A module with no external LLM calls.</li>
+                <li>Implemented star-schema joins with auto key detection, an in-memory DAX engine, a read-only PostgreSQL SQL connector, OAuth/OTP authentication, rate limiting and 7 export formats.</li>
               </ul>
             </div>
             <div class="resume-item">
-              <div class="resume-item-row"><span>AutoAnalyst Pro</span> <span>Python, Flask, Pandas, Scikit-learn, PostgreSQL</span></div>
+              <div class="resume-item-row">
+                <span><strong>Safe Drive Vision AI</strong> <span style="font-weight:400;color:#4b5563;">| Python, OpenCV, MediaPipe, YOLOv8, FastAPI, PostgreSQL</span></span>
+                <span><a href="https://github.com/rohitkr2005/SafeDriveVision.ai" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Developed a data analysis platform supporting data cleaning, clustering, and anomaly detection.</li>
-                <li>Optimized backend data-merging workflows to reduce memory-related failures.</li>
+                <li>Built a real-time driver-monitoring system detecting drowsiness (Eye Aspect Ratio over consecutive frames), yawning (Mouth Aspect Ratio) and head tilt from MediaPipe facial landmarks, plus YOLOv8 mobile-phone detection with audio alerts.</li>
+                <li>Deployed a login-protected fleet dashboard on Vercel (FastAPI + PostgreSQL/SQLAlchemy backend, bcrypt-hashed credentials) with vehicle registry, live alert logging, severity filters and CSV export.</li>
               </ul>
             </div>
             <div class="resume-item">
-              <div class="resume-item-row"><span>Road Accident Analysis</span> <span>Python, Pandas, Power BI</span></div>
+              <div class="resume-item-row">
+                <span><strong>Road Accident Analysis</strong> <span style="font-weight:400;color:#4b5563;">| Python, Pandas, Seaborn, Scikit-learn</span></span>
+                <span><a href="https://github.com/rohitkr2005/Road_Accident_Analysis" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Analyzed 307,973 accident records across 21 variables, addressing missing values, duplicates, outliers, and inconsistencies.</li>
-                <li>Explored accident severity, road conditions, junctions, and contributing factors through analysis and visualization.</li>
+                <li>Cleaned and analyzed 307,973 UK accident records across 21 variables.</li>
+                <li>Found that 85.5% of accidents are "Slight", commute hours (08:00 and 15:00–17:00) peak, and rural roads have a fatal-accident rate of 2.2% vs 0.8% in urban areas.</li>
+                <li>Trained Decision Tree (81%) and Random Forest (84%) severity classifiers; diagnosed class imbalance using per-class precision and recall.</li>
               </ul>
             </div>
           ` : `
             <div class="resume-item">
-              <div class="resume-item-row"><span>Netflix Data Analysis Dashboard</span> <span>Power BI, DAX, Power Query</span></div>
+              <div class="resume-item-row">
+                <span><strong>Road Accident Analysis</strong> <span style="font-weight:400;color:#4b5563;">| Python, Pandas, Seaborn, Scikit-learn</span></span>
+                <span><a href="https://github.com/rohitkr2005/Road_Accident_Analysis" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Analyzed 5,000+ titles by content type, genre, rating, country, and release trends using interactive visualizations.</li>
-                <li>Cleaned and transformed data and created DAX measures and KPIs.</li>
+                <li>Cleaned and analyzed 307,973 UK accident records across 21 variables.</li>
+                <li>Found that 85.5% of accidents are "Slight", commute hours (08:00 and 15:00–17:00) peak, and rural roads have a fatal-accident rate of 2.2% vs 0.8% in urban areas.</li>
+                <li>Trained Decision Tree (81%) and Random Forest (84%) severity classifiers; diagnosed class imbalance using per-class precision and recall.</li>
               </ul>
             </div>
             <div class="resume-item">
-              <div class="resume-item-row"><span>Sample Superstore Profit Report</span> <span>Power BI, DAX, Data Modeling</span></div>
+              <div class="resume-item-row">
+                <span><strong>AutoAnalyst Pro (BI &amp; Modeling)</strong> <span style="font-weight:400;color:#4b5563;">| Flask, Pandas, PostgreSQL, Chart.js</span></span>
+                <span><a href="https://github.com/rohitkr2005/AutoAnalyst_Pro" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Analyzed sales, profit, and quantity across regions, segments, categories, and sub-categories.</li>
-                <li>Created KPI cards, slicers, and interactive report views.</li>
+                <li>8-step automated cleaning pipeline lifting Data Health Score from 86.0% to 99.7% (100,000 messy rows in 14.6 s).</li>
+                <li>Star-schema joins with auto key detection, in-memory DAX engine, read-only PostgreSQL SQL connector, and 7 export formats.</li>
               </ul>
             </div>
             <div class="resume-item">
-              <div class="resume-item-row"><span>Free Apps' Hidden Costs</span> <span>Power BI, DAX, Data Cleaning</span></div>
+              <div class="resume-item-row">
+                <span><strong>Netflix Global Content Dashboard</strong> <span style="font-weight:400;color:#4b5563;">| Power BI, DAX, Power Query</span></span>
+                <span><a href="https://github.com/rohitkr2005/Netflix-Analysis-PowerBI" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Explored app usage, popularity, and privacy-related risks through data cleaning, feature engineering, and category comparisons.</li>
+                <li>Analyzed 5,000+ titles by content type, genre, rating, country, and release trends with interactive Power BI visualizations.</li>
               </ul>
             </div>
             <div class="resume-item">
-              <div class="resume-item-row"><span>Road Accident Analysis</span> <span>Python, Pandas, Power BI</span></div>
+              <div class="resume-item-row">
+                <span><strong>Sample Superstore Profit Report</strong> <span style="font-weight:400;color:#4b5563;">| Power BI, DAX, Data Modeling</span></span>
+                <span><a href="https://github.com/rohitkr2005/Superstore-Profit-Report-Dashboard" target="_blank" style="color:#0284c7;text-decoration:none;font-size:11px;">GitHub ↗</a></span>
+              </div>
               <ul class="resume-bullets">
-                <li>Analyzed 307,973 accident records across 21 variables to explore patterns involving accident severity and junctions.</li>
+                <li>Star-schema financial dashboard tracking sales, profit, and quantity across regions, segments, and sub-categories.</li>
               </ul>
             </div>
           `}
@@ -567,63 +610,26 @@ class MacOSManager {
         <div class="resume-section">
           <div class="resume-section-title">Technical Skills</div>
           <div style="font-size: 11.5px; line-height: 1.6; color: #374151;">
-            ${isDS ? `
-              <div><strong>Programming:</strong> Python, SQL, C</div>
-              <div><strong>Data Analysis:</strong> Pandas, NumPy, Statistics, EDA, Excel, Power BI, Matplotlib, Seaborn</div>
-              <div><strong>Machine Learning:</strong> Scikit-learn, Regression, Classification, Clustering, Feature Engineering, NLP</div>
-              <div><strong>AI / Computer Vision:</strong> TensorFlow, PyTorch, CNN, OpenCV, MediaPipe, YOLO, Image Processing</div>
-              <div><strong>Tools:</strong> Git, GitHub, Jupyter Notebook, VS Code, Streamlit, Google Colab</div>
-            ` : `
-              <div><strong>BI & Visualization:</strong> Power BI, DAX, Power Query, KPI Development, Data Modeling, Excel, Dashboard Design</div>
-              <div><strong>Data Analysis:</strong> SQL, Python, Pandas, NumPy, Statistics, EDA, Data Cleaning, Data Transformation</div>
-              <div><strong>Machine Learning:</strong> Scikit-learn, Regression, Classification, Feature Engineering, Model Evaluation</div>
-              <div><strong>Tools:</strong> Git, GitHub, Jupyter Notebook, VS Code, Google Colab</div>
-            `}
-          </div>
-        </div>
-
-        <div class="resume-section">
-          <div class="resume-section-title">Education</div>
-          <div class="resume-item">
-            <div class="resume-item-row">
-              <span>Nalanda University Centre, Neemrana</span>
-              <span>2023 – 2027</span>
-            </div>
-            <div class="resume-item-sub">B.Sc. (Hons.) Data Science &nbsp;|&nbsp; <strong>CGPA: 8.86 / 10</strong> (Till 6th semester)</div>
-          </div>
-          <div class="resume-item">
-            <div class="resume-item-row">
-              <span>CBSE Senior Secondary (Class XII)</span>
-              <span>2023 (87%)</span>
-            </div>
-          </div>
-          <div class="resume-item">
-            <div class="resume-item-row">
-              <span>CBSE Secondary (Class X)</span>
-              <span>2021 (94.5%)</span>
-            </div>
+            <div><strong>Programming &amp; Databases:</strong> Python, SQL</div>
+            <div><strong>Data Analysis &amp; BI:</strong> Pandas, NumPy, Data Cleaning, EDA, Statistics, Excel, Power BI, Data Visualization, Matplotlib, Seaborn</div>
+            <div><strong>Machine Learning &amp; AI:</strong> Scikit-learn, Regression, Classification, Clustering, Feature Engineering, NLP, OpenCV, MediaPipe, YOLO, TensorFlow, PyTorch, CNN, LLMs, RAG, AI Agents</div>
+            <div><strong>Web &amp; Tools:</strong> Flask, FastAPI, Streamlit, HTML/CSS/JavaScript, Git/GitHub, Jupyter, Google Colab</div>
           </div>
         </div>
 
         <div class="resume-section">
           <div class="resume-section-title">Certifications</div>
           <ul class="resume-bullets">
-            <li>Tata Group – Data Analytics Job Simulation, Forage (Jan 2026)</li>
-            <li>Deloitte Australia – Data Analytics Job Simulation, Forage (Jan 2026)</li>
-            <li>British Airways – Data Science Job Simulation, Forage (Dec 2025)</li>
-            <li>IBM – Data Analysis with Python, Coursera</li>
-            <li>IBM – Data Visualization with Python, Coursera</li>
-            <li>IBM – Python for Data Science, AI & Development, Coursera</li>
+            <li><strong>Forage Job Simulations:</strong> Tata Group – Data Analytics (Jan 2026), Deloitte Australia – Data Analytics (Jan 2026), British Airways – Data Science (Dec 2025)</li>
+            <li><strong>IBM (Coursera):</strong> Data Visualization with Python, Data Analysis with Python, Databases and SQL for Data Science with Python, Python Project for Data Science, Python for Data Science, AI &amp; Development</li>
           </ul>
         </div>
 
         <div class="resume-section" style="margin-bottom: 0;">
           <div class="resume-section-title">Achievements</div>
           <ul class="resume-bullets">
-            <li><strong>1st Place, Tech Fest 2026</strong> – Led a team of 4 to develop Safe Drive Vision AI.</li>
-            <li><strong>1st Place, Tech Fest 2025</strong> – Led a team of 4 to develop Smart Physio Detection System.</li>
-            <li><strong>1st Place, Open House Debate 2025</strong> – Among 30+ participants.</li>
-            <li><strong>All India Rank 43</strong> – Common Internship Test by Internship Studio.</li>
+            <li><strong>All India Rank 43</strong>, Common Internship Test by Internship Studio (also completed its AI Internship, 2024)</li>
+            <li><strong>1st Place</strong>, Tech Fest 2026 and 2025 (led teams of 4); <strong>1st Place</strong>, Open House Debate 2025</li>
           </ul>
         </div>
       </div>

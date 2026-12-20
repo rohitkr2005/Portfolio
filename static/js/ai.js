@@ -53,8 +53,8 @@ class AskAIController {
     const greetingHtml = `
       <div class="chat-bubble assistant">
         <h3>👋 Hi, I'm Rohit's AI Assistant!</h3>
-        <p>I have direct access to Rohit Kumar Mandal's complete portfolio, resumes, 29+ GitHub projects, and hackathon wins.</p>
-        <p>Ask me anything about his technical skills in <strong>Computer Vision, Machine Learning, Power BI, or Data Science</strong>, his <strong>NovaNectar internship</strong>, or his <strong>Tech Fest 1st place victories</strong>!</p>
+        <p>I'm grounded in Rohit Kumar Mandal's current resume, projects, and experience.</p>
+        <p>Ask me about <strong>AutoAnalyst Pro</strong>, <strong>Safe Drive Vision AI</strong>, <strong>Road Accident Analysis</strong>, his <strong>NovaNectar internship</strong>, skills (Python, SQL, ML, CV, LLMs/RAG, FastAPI), or why he'd be a great hire!</p>
       </div>
     `;
     this.messagesContainer.innerHTML = greetingHtml;
@@ -186,38 +186,72 @@ class AskAIController {
   generateClientFallbackAnswer(query) {
     const q = query.toLowerCase().trim();
 
+    // AutoAnalyst Pro
+    if (q.includes('autoanalyst') || q.includes('auto analyst') || q.includes('health score')) {
+      return (
+        "### 🤖 AutoAnalyst Pro\n\n" +
+        "**Stack:** `Python`, `Flask`, `Pandas`, `Scikit-learn`, `PostgreSQL`, `Chart.js`\n\n" +
+        "- **Full-Stack Platform:** Automates cleaning, EDA, ML, and multi-table modeling of messy CSV, Excel, and JSON files with a custom **Data Health Score** (raised from **86.0% to 99.7%** on an e-commerce file).\n" +
+        "- **8-Step Cleaning Pipeline:** Deduplication, hidden-null detection, currency/date parsing, IQR outlier capping, and median/mode imputation — cleans **100,000 messy rows in 14.6 s**.\n" +
+        "- **ML Lab & Local Q&A:** Includes **K-Means + PCA**, **Isolation Forest** anomaly detection, **Random Forest** driver ranking, and a **local plain-English Q&A module** with no external LLM calls.\n" +
+        "- **Modeling & Security:** Star-schema joins with auto key detection, an **in-memory DAX engine**, a read-only **PostgreSQL SQL connector**, **OAuth/OTP authentication**, rate limiting, and **7 export formats**.\n" +
+        "- **GitHub:** [rohitkr2005/AutoAnalyst_Pro](https://github.com/rohitkr2005/AutoAnalyst_Pro)"
+      );
+    }
+
+    // Safe Drive Vision AI
+    if (q.includes('safe drive') || q.includes('safedrive') || q.includes('driver') || q.includes('yawning') || q.includes('drowsiness') || q.includes('fleet')) {
+      return (
+        "### 🚗 Safe Drive Vision AI (1st Place – Tech Fest 2026)\n\n" +
+        "**Stack:** `Python`, `OpenCV`, `MediaPipe`, `YOLOv8`, `FastAPI`, `PostgreSQL`\n\n" +
+        "- **Real-Time Driver Monitoring:** Detects drowsiness (**Eye Aspect Ratio** over consecutive frames), yawning (**Mouth Aspect Ratio**), and **head tilt** from MediaPipe facial landmarks, plus **YOLOv8** mobile-phone detection with audio alerts.\n" +
+        "- **Deployed Fleet Dashboard:** Login-protected dashboard deployed on **Vercel** (`FastAPI` + `PostgreSQL/SQLAlchemy` backend, `bcrypt`-hashed credentials) with vehicle registry, live alert logging, severity filters, and CSV export.\n" +
+        "- **GitHub:** [rohitkr2005/SafeDriveVision.ai](https://github.com/rohitkr2005/SafeDriveVision.ai)"
+      );
+    }
+
+    // Road Accident Analysis
+    if (q.includes('road accident') || q.includes('accident') || q.includes('307')) {
+      return (
+        "### 📊 Road Accident Analysis\n\n" +
+        "**Stack:** `Python`, `Pandas`, `Seaborn`, `Scikit-learn`\n\n" +
+        "- Cleaned and analyzed **307,973 UK accident records** across **21 variables**.\n" +
+        "- **Key Findings:** **85.5%** of accidents are 'Slight', commute hours (**08:00** and **15:00–17:00**) peak, and rural roads have a fatal-accident rate of **2.2% vs 0.8%** in urban areas.\n" +
+        "- **Modeling:** Trained **Decision Tree (81%)** and **Random Forest (84%)** severity classifiers; diagnosed class imbalance using **per-class precision and recall**.\n" +
+        "- **GitHub:** [rohitkr2005/Road_Accident_Analysis](https://github.com/rohitkr2005/Road_Accident_Analysis)"
+      );
+    }
+
     // Python
     if (q.includes('python')) {
       return (
-        "**Yes, absolutely!** Rohit is highly proficient in **Python** and uses it as his primary language for " +
-        "Data Science, Machine Learning, Computer Vision, and backend development.\n\n" +
-        "Here is how he applies Python in real-world engineering:\n" +
-        "- **Data Manipulation & Analytics:** Extensive use of `Pandas` and `NumPy` for data cleaning, preprocessing, and exploratory data analysis.\n" +
-        "- **Computer Vision & AI:** Built real-time systems running at 30+ FPS with `OpenCV`, `MediaPipe`, and `YOLO` (such as **Safe Drive Vision AI**, which won 1st Place at Tech Fest 2026).\n" +
-        "- **Machine Learning:** Developed regression, classification, and clustering models using `Scikit-learn` during his **NovaNectar Services internship**, achieving a **+12% accuracy gain**.\n" +
-        "- **Web Apps & APIs:** Built data apps with `Flask` (**AutoAnalyst Pro**) and `Streamlit` (**Resume Scanner AI**).\n" +
-        "- **Certifications:** Holds IBM's *Python for Data Science, AI & Development* and *Data Analysis with Python* from Coursera."
+        "**Yes, absolutely!** Rohit is highly proficient in **Python** and uses it across Data Science, ML, Computer Vision, and full-stack web apps:\n\n" +
+        "- **AutoAnalyst Pro:** `Flask`, `Pandas`, `Scikit-learn`, `PostgreSQL`, `Chart.js` — cleans **100,000 messy rows in 14.6 s**.\n" +
+        "- **Safe Drive Vision AI:** `OpenCV`, `MediaPipe`, `YOLOv8`, and a deployed `FastAPI` + `PostgreSQL/SQLAlchemy` fleet dashboard on Vercel.\n" +
+        "- **Road Accident Analysis:** Analyzed **307,973 UK records**; Decision Tree (**81%**) and Random Forest (**84%**) classifiers.\n" +
+        "- **NovaNectar Internship:** Built and tuned regression and classification models in `Scikit-learn` using cross-validation.\n" +
+        "- **IBM (Coursera):** 5 Python & Data Science certifications."
       );
     }
 
     // SQL / Database
-    if (q.includes('sql') || q.includes('postgres') || q.includes('database')) {
+    if (q.includes('sql') || q.includes('postgres') || q.includes('database') || q.includes('dax')) {
       return (
-        "**Yes!** Rohit is skilled in **SQL** and relational databases like **PostgreSQL**.\n\n" +
-        "- Uses SQL for complex multi-table joins, subqueries, CTEs, data aggregation, and database schema design.\n" +
-        "- Integrated PostgreSQL with Python and Flask in **AutoAnalyst Pro** to store and manage analysis metadata.\n" +
-        "- Frequently combines SQL data pipelines with **Power BI** for automated business intelligence reporting."
+        "**Yes!** Rohit works with **SQL**, **PostgreSQL**, and analytical modeling:\n\n" +
+        "- **AutoAnalyst Pro:** Read-only PostgreSQL SQL connector, star-schema joins with auto key detection, and an in-memory DAX engine.\n" +
+        "- **Safe Drive Vision AI:** FastAPI + PostgreSQL/SQLAlchemy backend on Vercel with bcrypt-hashed credentials, vehicle registry, and live alert logging.\n" +
+        "- **Certification:** IBM's *Databases and SQL for Data Science with Python* (Coursera)."
       );
     }
 
-    // Power BI / DAX / Analytics
-    if (q.includes('power bi') || q.includes('powerbi') || q.includes('dax') || q.includes('dashboard') || q.includes('307')) {
+    // Power BI / BI / Analytics
+    if (q.includes('power bi') || q.includes('powerbi') || q.includes('dashboard') || q.includes('excel')) {
       return (
-        "**Yes!** Rohit is an expert in **Power BI, DAX, and Power Query (M)** for end-to-end business intelligence:\n\n" +
-        "- **UK Road Accident Analysis:** Analyzed **307,973 accident records across 21 variables**, developing interactive DAX measures to diagnose severe crash hotspots.\n" +
-        "- **Netflix Global Intelligence:** Built an executive dashboard analyzing **5,000+ streaming titles** across genres, countries, and YoY trends.\n" +
-        "- **Sample Superstore Profit Report:** Designed star-schema dimensional models with custom DAX KPIs to uncover regional profit leakages.\n" +
-        "- **Corporate Job Simulations:** Completed official Data Analytics simulations from **Tata Group** and **Deloitte Australia** via Forage."
+        "**Yes!** Rohit builds Data Analysis & BI solutions using **Power BI, Excel, Pandas, NumPy, Matplotlib, Seaborn**, and **SQL**:\n\n" +
+        "- **AutoAnalyst Pro:** Star-schema joins, in-memory DAX engine, `Chart.js` visualizations, and 7 export formats.\n" +
+        "- **Road Accident Analysis:** 307,973 UK records (85.5% Slight, peak commute hours 08:00 & 15:00–17:00, rural vs urban fatal rate 2.2% vs 0.8%).\n" +
+        "- **Power BI Dashboards:** Netflix Global Content (5,000+ titles) and Sample Superstore Profit Report.\n" +
+        "- **Forage Simulations:** Tata Group – Data Analytics (Jan 2026) and Deloitte Australia – Data Analytics (Jan 2026)."
       );
     }
 
@@ -225,9 +259,28 @@ class AskAIController {
     if (q.includes('computer vision') || q.includes('opencv') || q.includes('mediapipe') || q.includes('yolo') || /\bcv\b/.test(q)) {
       return (
         "**Yes!** Computer Vision is one of Rohit's core specializations:\n\n" +
-        "- **Safe Drive Vision AI (1st Place, Tech Fest 2026):** Uses Google MediaPipe to stream 468 3D facial landmarks at 30+ FPS, computing Eye Aspect Ratio (EAR) for micro-sleep detection and Mouth Aspect Ratio (MAR) for yawning, alongside custom YOLO phone distraction detection.\n" +
-        "- **Smart Physio Detection System (1st Place, Tech Fest 2025):** Tracks human skeletal joints with MediaPipe Pose to evaluate rehabilitation posture and joint kinematics in real time.\n" +
-        "- **Technologies:** `OpenCV`, `MediaPipe`, `YOLO (v8/v11)`, `TensorFlow`, `PyTorch`."
+        "- **Safe Drive Vision AI (1st Place, Tech Fest 2026):** Detects drowsiness (Eye Aspect Ratio over consecutive frames), yawning (Mouth Aspect Ratio), and head tilt from MediaPipe facial landmarks, plus YOLOv8 mobile-phone detection with audio alerts.\n" +
+        "- **Smart Physio Detection System (1st Place, Tech Fest 2025):** Real-time rehabilitation posture assessment.\n" +
+        "- **Stack:** `OpenCV`, `MediaPipe`, `YOLOv8`, `TensorFlow`, `PyTorch`, `CNN`."
+      );
+    }
+
+    // LLMs / RAG / AI Agents
+    if (q.includes('llm') || q.includes('rag') || q.includes('agent')) {
+      return (
+        "**Yes!** Rohit's AI skills include **LLMs, RAG, and AI Agents** alongside `Scikit-learn`, `TensorFlow`, `PyTorch`, `CNN`, and `NLP`.\n\n" +
+        "In **AutoAnalyst Pro**, he also engineered a **local plain-English Q&A module with no external LLM calls**."
+      );
+    }
+
+    // Skills Overview
+    if (q.includes('skill') || q.includes('stack') || q.includes('tech')) {
+      return (
+        "### 🛠️ Rohit's Technical Skills\n\n" +
+        "- **Programming & Databases:** Python, SQL\n" +
+        "- **Data Analysis & BI:** Pandas, NumPy, Data Cleaning, EDA, Statistics, Excel, Power BI, Data Visualization, Matplotlib, Seaborn\n" +
+        "- **Machine Learning & AI:** Scikit-learn, Regression, Classification, Clustering, Feature Engineering, NLP, OpenCV, MediaPipe, YOLO, TensorFlow, PyTorch, CNN, LLMs, RAG, AI Agents\n" +
+        "- **Web & Tools:** Flask, FastAPI, Streamlit, HTML/CSS/JavaScript, Git/GitHub, Jupyter, Google Colab"
       );
     }
 
@@ -235,46 +288,55 @@ class AskAIController {
     if (q.includes('novanectar') || q.includes('intern') || q.includes('experience') || q.includes('job')) {
       return (
         "### 💼 Experience: Data Science Intern at NovaNectar Services\n\n" +
-        "**Company:** NovaNectar Services Pvt. Ltd. | **Role:** Data Science Intern (60 Days) | **Timeline:** May 2025 – Jul 2025\n\n" +
-        "- **Data Cleaning & EDA:** Processed diverse datasets, engineered predictive features, and performed visual storytelling using Python, Pandas, and NumPy.\n" +
-        "- **Model Tuning (+12% Accuracy):** Built and fine-tuned regression and classification models with Scikit-learn, cross-validation, and hyperparameter tuning to achieve a **+12% accuracy gain**.\n" +
-        "- **Models Delivered:** Car price prediction, house valuation, landslide hazard prediction, coupon sales forecasting, Iris flower classification, and IMDB sentiment analysis."
+        "**NovaNectar Services Pvt. Ltd.** | *Data Science Intern (60-Day Internship)* | **May 2025 – Jul 2025**\n\n" +
+        "- Performed data cleaning, EDA, feature engineering, and visualization using **Python, Pandas, and NumPy**.\n" +
+        "- Built and tuned regression and classification models in **Scikit-learn** using **cross-validation**.\n" +
+        "- Delivered end-to-end ML tasks: **car and house price prediction**, **landslide prediction**, **coupon sales prediction**, and **IMDB sentiment analysis**."
       );
     }
 
     // Contact & Hiring
     if (q.includes('contact') || q.includes('hire') || q.includes('email') || q.includes('phone') || q.includes('reach') || q.includes('join')) {
       return (
-        "### 📬 Contact & Hire Rohit Kumar Mandal\n\n" +
+        "### 📬 Contact Rohit Kumar Mandal\n\n" +
         "- **📧 Email:** [rohitkr02092005@gmail.com](mailto:rohitkr02092005@gmail.com)\n" +
         "- **📞 Phone:** [+91 9334208157](tel:+919334208157)\n" +
-        "- **📍 Location:** Dhanbad, Jharkhand, India (Open to Relocation & Remote)\n" +
+        "- **📍 Location:** Dhanbad, Jharkhand, India\n" +
         "- **💼 LinkedIn:** [linkedin.com/in/rohit-kumar-mandal-31223929a](https://www.linkedin.com/in/rohit-kumar-mandal-31223929a/)\n" +
-        "- **🐙 GitHub:** [github.com/rohitkr2005](https://github.com/rohitkr2005)\n\n" +
-        "Rohit is actively open to internships and full-time hiring discussions as a Data Scientist, AI/ML Engineer, or Data Analyst!"
+        "- **🐙 GitHub:** [github.com/rohitkr2005](https://github.com/rohitkr2005)\n" +
+        "- **🌐 Portfolio:** [rohit-kumar-mandal-portfolio-macos.vercel.app](https://rohit-kumar-mandal-portfolio-macos.vercel.app)\n\n" +
+        "Looking for a **Data Science, AI/ML, or Analyst internship** where he can do real work and grow into a full-time role."
       );
     }
 
     // Tech Fest Wins & Achievements
-    if (q.includes('tech fest') || q.includes('safe drive') || q.includes('smart physio') || q.includes('award') || q.includes('achievement') || q.includes('air 43')) {
+    if (q.includes('tech fest') || q.includes('award') || q.includes('achievement') || q.includes('air 43') || q.includes('debate')) {
       return (
-        "### 🏆 Honors & Key Achievements\n\n" +
-        "1. **🥇 1st Place – Tech Fest 2026:** Led a team of 4 engineers to develop *Safe Drive Vision AI* (Real-time Driver Fatigue Monitoring at 30+ FPS).\n" +
-        "2. **🥇 1st Place – Tech Fest 2025:** Led a team of 4 engineers to architect *Smart Physio Detection System* (AI Rehabilitation Posture Assessment).\n" +
-        "3. **🎖️ All India Rank 43 (AIR 43):** Secured top 50 nationally in the Common Internship Test by Internship Studio.\n" +
-        "4. **🥇 1st Place – Open House Debate 2025:** 1st position among 30+ participants."
+        "### 🏆 Achievements\n\n" +
+        "- 🎖️ **All India Rank 43**, Common Internship Test by **Internship Studio** (also completed its **AI Internship, 2024**)\n" +
+        "- 🥇 **1st Place, Tech Fest 2026 and 2025** (led teams of 4)\n" +
+        "- 🥇 **1st Place, Open House Debate 2025**"
+      );
+    }
+
+    // Certifications
+    if (q.includes('certif') || q.includes('coursera') || q.includes('forage') || q.includes('ibm')) {
+      return (
+        "### 📜 Certifications\n\n" +
+        "- **Forage Job Simulations:** Tata Group – Data Analytics *(Jan 2026)*, Deloitte Australia – Data Analytics *(Jan 2026)*, British Airways – Data Science *(Dec 2025)*\n" +
+        "- **IBM (Coursera):** Data Visualization with Python, Data Analysis with Python, Databases and SQL for Data Science with Python, Python Project for Data Science, Python for Data Science, AI & Development\n" +
+        "- **Internship Studio:** AI Internship *(2024)*"
       );
     }
 
     // Education
-    if (q.includes('education') || q.includes('college') || q.includes('degree') || q.includes('cgpa') || q.includes('school') || q.includes('nalanda')) {
+    if (q.includes('education') || q.includes('college') || q.includes('degree') || q.includes('cgpa') || q.includes('school') || q.includes('nalanda') || q.includes('semester')) {
       return (
-        "### 🎓 Education & Academic Record\n\n" +
-        "- **B.Sc. (Hons.) Data Science (2023 – 2027):**\n" +
-        "  - Tribhuvan College of Environment & Development Sciences, Nalanda University Centre, Neemrana\n" +
-        "  - **Current CGPA: 8.86 / 10** (Till 6th semester)\n" +
-        "- **CBSE Class XII (2023):** **87%** (Science with Mathematics & Computer Science)\n" +
-        "- **CBSE Class X (2021):** **94.5%** with Distinction"
+        "### 🎓 Education\n\n" +
+        "- **Nalanda University Centre, Neemrana** — *B.Sc. (Hons.) Data Science* (2023 – 2027)\n" +
+        "  - **CGPA: 9.24/10 (till 7th semester)**\n" +
+        "- **CBSE Class XII (2023):** **87%**\n" +
+        "- **CBSE Class X (2021):** **94.5%**"
       );
     }
 
@@ -282,37 +344,36 @@ class AskAIController {
     if (q.includes('why should we hire') || q.includes('why hire') || q.includes('why you') || q.includes('strength')) {
       return (
         "### 🎯 Why You Should Hire Rohit Kumar Mandal\n\n" +
-        "Rohit brings a rare blend of **hackathon-proven leadership**, **real-world business impact**, and **end-to-end technical versatility**:\n\n" +
-        "1. **Proven High-Stakes Performer:** Twice captained 4-engineer teams to **1st Place at Tech Fest 2026** and **Tech Fest 2025**, proving his ability to deliver under tight deadlines.\n" +
-        "2. **Measurable Business Impact:** Delivered a **+12% accuracy gain** on predictive ML models during his internship at **NovaNectar Services**.\n" +
-        "3. **End-to-End Capabilities:** From wrangling 307K+ records in Power BI, to optimizing Flask backends by 40%, to deploying 30 FPS Computer Vision models.\n" +
-        "4. **Academic Excellence:** Top student with an **8.86 / 10 CGPA** and scored **AIR 43** nationwide."
+        "1. **Shipped Full-Stack Tools:** Built **AutoAnalyst Pro** (cleans 100k messy rows in **14.6 s**, Data Health Score **86.0% → 99.7%**, DAX engine, OAuth/OTP auth) and **Safe Drive Vision AI** (real-time CV + deployed FastAPI/PostgreSQL fleet dashboard).\n" +
+        "2. **Analytical Rigor:** Cleaned **307,973 UK accident records** and diagnosed class imbalance with per-class precision & recall on **81% Decision Tree / 84% Random Forest** classifiers.\n" +
+        "3. **Leadership:** Led teams of 4 to **1st Place at Tech Fest 2026 & 2025**; **1st Place in Open House Debate 2025**.\n" +
+        "4. **Academic Standing:** **CGPA 9.24/10 (till 7th semester)** and **AIR 43** (Common Internship Test)."
       );
     }
 
     // Projects
     if (q.includes('project') || q.includes('projects') || q.includes('what did he build') || q.includes('portfolio') || q.includes('built')) {
       return (
-        "### 🚀 Rohit's Flagship Engineering Projects\n\n" +
-        "Rohit has built **29+ repositories on GitHub**, specializing in Computer Vision, Machine Learning, and Power BI Analytics. His flagship systems include:\n\n" +
-        "1. **Safe Drive Vision AI 🥇 (Tech Fest 2026 Winner):** Real-time driver fatigue monitoring running at 30+ FPS via MediaPipe (EAR for drowsiness, MAR for yawning) & YOLO phone detection.\n" +
-        "2. **Smart Physio Detection System 🥇 (Tech Fest 2025 Winner):** Real-time biomechanical angle calculation and posture monitoring using MediaPipe Pose.\n" +
-        "3. **UK Road Accident Analysis (307K+ Records):** Interactive Power BI dashboard analyzing 307,973 casualty records across 21 variables with dynamic DAX metrics.\n" +
-        "4. **AutoAnalyst Pro:** Web-based automated exploratory data analysis tool with Flask, Pandas, and PostgreSQL, slashing memory spikes by 40%.\n\n" +
-        "*Double-click any folder on the desktop or launch Finder to explore all 29 projects!*"
+        "### 🚀 Rohit's Featured Projects\n\n" +
+        "1. **AutoAnalyst Pro** (`Flask`, `Pandas`, `Scikit-learn`, `PostgreSQL`, `Chart.js`): 8-step cleaning pipeline (100k rows in 14.6 s), ML lab, local plain-English Q&A, star-schema joins, in-memory DAX engine, OAuth/OTP auth, 7 export formats.\n" +
+        "2. **Safe Drive Vision AI 🥇 (Tech Fest 2026)** (`OpenCV`, `MediaPipe`, `YOLOv8`, `FastAPI`, `PostgreSQL`): Real-time EAR/MAR/head tilt + YOLOv8 phone detection with a Vercel-deployed fleet dashboard.\n" +
+        "3. **Road Accident Analysis** (`Python`, `Pandas`, `Seaborn`, `Scikit-learn`): 307,973 UK records; Decision Tree (81%) & Random Forest (84%) classifiers with class-imbalance diagnostics.\n" +
+        "4. **Smart Physio Detection System 🥇 (Tech Fest 2025):** Real-time rehabilitation posture assessment.\n\n" +
+        "*Open Finder on the desktop to explore all projects and GitHub repositories!*"
       );
     }
 
     // Default Overview
     return (
-      "**I'm Rohit's AI Assistant.** I can answer any questions about Rohit Kumar Mandal's projects, " +
-      "technical skills, internship experience, or HR-related inquiries.\n\n" +
-      "Here are a few quick topics to explore:\n" +
+      "**I'm Rohit's AI Assistant.** I can answer questions about Rohit Kumar Mandal's projects, " +
+      "technical skills, internship experience, education, or why he'd be a great fit.\n\n" +
+      "Try asking:\n" +
+      "- 🤖 **'Tell me about AutoAnalyst Pro'**\n" +
+      "- 🚗 **'How does Safe Drive Vision AI work?'**\n" +
+      "- 📊 **'What did Rohit find in Road Accident Analysis?'**\n" +
       "- 💼 **'What did Rohit do at NovaNectar Services?'**\n" +
-      "- 📬 **'How can I contact or hire Rohit?'**\n" +
-      "- 🏆 **'Tell me about his Tech Fest winning projects'**\n" +
-      "- 👁️ **'Does Rohit know Computer Vision & YOLO?'**\n" +
-      "- 📊 **'Show me his Power BI & Data Analytics work'**"
+      "- 🎓 **'What is his current CGPA and education?'**\n" +
+      "- 📬 **'How can I contact Rohit?'**"
     );
   }
 
